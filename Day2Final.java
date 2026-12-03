@@ -4,55 +4,58 @@ import java.nio.file.*;
 public class Day2Part2 {
 	public static void main(String[] args) throws Throwable {
 		Path inputPath = Path.of("Day2.txt");
-		char[] input = Files.readString(inputPath).toCharArray();
+		final char[] input = Files.readString(inputPath).toCharArray();
+		final int[] _toOrdinate = new int[26];
+		_toOrdinate['r' - 'a'] = 0;
+		_toOrdinate['o' - 'a'] = 1;
+		_toOrdinate['y' - 'a'] = 2;
+		_toOrdinate['g' - 'a'] = 3;
+		_toOrdinate['b' - 'a'] = 4;
+		_toOrdinate['v' - 'a'] = 5;
+		final char[] _fromOrdinate = new char[] { 'r', 'o', 'y', 'g', 'b', 'v' };
 
-		// o=0,y=1,g=2,b=3,v=4,r=5
-		int[] path = new int[input.length];
-		int[] pathCount = new int[6];
+		final int[] pathCount = new int[6];
 		for (int pp = 0, pl = input.length; pp < pl; pp++) {
 			char ch = input[pp];
-			int ordinate = switch (ch) {
-				case 'o' -> 0;
-				case 'y' -> 1;
-				case 'g' -> 2;
-				case 'b' -> 3;
-				case 'v' -> 4;
-				case 'r' -> 5;
-				default -> throw new IllegalArgumentException();
-			};
-			path[pp] = ordinate;
+			int ordinate = _toOrdinate[ch - 'a'];
 			pathCount[ordinate]++;
 		}
 
-		char[] output = new char[input.length];
+		final char[] output = new char[input.length];
 		for (int p = 5, x = 0; p >= 0; p--) {
 			int y = pathCount[p];
 			while (y-- > 0) {
-				output[x++] = switch(p) {
-					case 0 -> 'o';
-					case 1 -> 'y';	
-					case 2 -> 'g';	
-					case 3 -> 'b';	
-					case 4 -> 'v';	
-					case 5 -> 'r';
-					default -> throw new IllegalArgumentException();
-				};
+				output[x++] = _fromOrdinate[p];
 			}
 		}
 
-		int pos = 0;
-		char[] waypoints = new char[] { 'r', 'o', 'y', 'g', 'b', 'v' };
+		int farthestPosition = 0, inputPosition = 0;
+
+		if (output.length != input.length) throw new AssertionError();
+
 		for (int pp = 0, ps = output.length; pp < ps; pp++) {
-			char targetWaypoint = output[pp];
+			final char outputTargetWaypoint = output[pp];
+			final char inputTargetWaypoint = input[pp];
+
 			while (true) {
-				char nextWaypoint = waypoints[(++ pos) % waypoints.length];
-				if (nextWaypoint == targetWaypoint) {
+				final char nextWaypoint = _fromOrdinate[(++ farthestPosition) % _fromOrdinate.length];
+				if (nextWaypoint == outputTargetWaypoint) {
+					break;
+				}
+			}
+
+			while (true) {
+				final char nextWaypoint = _fromOrdinate[(++ inputPosition) % _fromOrdinate.length];
+				if (nextWaypoint == inputTargetWaypoint) {
 					break;
 				}
 			}
 		}
-		IO.println(Arrays.toString(output));
-		IO.println(pos);
+		
+		IO.print("Farthest distance: ");
+		IO.println(farthestPosition);
+		IO.print("Input distance: ");
+		IO.println(inputPosition);
 	}
 }
 
