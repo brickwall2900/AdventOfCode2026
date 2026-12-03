@@ -36,20 +36,15 @@ public class Day2Part2 {
 		for (int pp = 0, ps = output.length; pp < ps; pp++) {
 			final char outputTargetWaypoint = output[pp];
 			final char inputTargetWaypoint = input[pp];
+			char nextWaypoint;
 
-			while (true) {
-				final char nextWaypoint = _fromOrdinate[(++ farthestPosition) % _fromOrdinate.length];
-				if (nextWaypoint == outputTargetWaypoint) {
-					break;
-				}
-			}
+			do {
+				nextWaypoint = _fromOrdinate[(++ farthestPosition) % _fromOrdinate.length];
+			} while (nextWaypoint != outputTargetWaypoint);
 
-			while (true) {
-				final char nextWaypoint = _fromOrdinate[(++ inputPosition) % _fromOrdinate.length];
-				if (nextWaypoint == inputTargetWaypoint) {
-					break;
-				}
-			}
+			do {
+				nextWaypoint = _fromOrdinate[(++ inputPosition) % _fromOrdinate.length];
+			} while (nextWaypoint != outputTargetWaypoint);
 		}
 		
 		IO.print("Farthest distance: ");
