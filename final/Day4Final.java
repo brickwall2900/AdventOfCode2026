@@ -55,6 +55,9 @@ public class Day4Part2 {
 		char[] mapping = new char[ml];
 		char[] rebuilt = new char[instCount];
 
+		// first pass: for each instruction that isn't ?, create a mapping for them
+		// we can find contradictions here where an instruction x at j in the mapping isn't the same
+		// so we can fuck off early without running the second pass
 		for (int i = 0, j = 0; i < instCount; i++, j = i % (instCount - mapSubtract)) {
 			char instruction = insts.charAt(i);
 			if (instruction != '?') {
@@ -69,28 +72,23 @@ public class Day4Part2 {
 			}
 		}
 
+		// second pass: now we begin rebuilding, finding replacements for unknown instructions
 		for (int i = 0, j = 0; i < instCount; i++, j = i % (instCount - mapSubtract)) {
 			char instruction = insts.charAt(i);
-			if (instruction == '?') {
-				char replacement = '\u0000';
-				for (int k = 0; k < Math.ceilDiv(ml, Math.max(1, j)); k++) {
-					if (k*ml+j >= ml) continue;
-					if (mapping[(k*ml) + j] != '\u0000') {
+			for (int k = 0; k < Math.ceilDiv(ml, Math.max(1, j)); k++) {
+				if (k*ml+j >= ml) continue;
+				if (instruction == '?') {
+					char replacement = '\u0000';
+					
+					if (mapping[(k*ml) + j] != '\u0000') { // find replacement along the mappings
 						replacement = mapping[(k*ml) + j];
 					}
-				}
-				if (replacement == '\u0000') {
-					replacement = 'r';
-				}
-				instruction = replacement;
-			} else {
-				for (int k = 0; k < Math.ceilDiv(ml, Math.max(1, j)); k++) {
-					if (k*ml+j >= ml) continue;
-					if (mapping[(k*ml) + j] == '\u0000') {
-						mapping[(k*ml) + j] = instruction;
-					} else if (mapping[(k*ml) + j] != instruction) {
-						return null;
+
+					if (replacement == '\u0000') { // if not found on mappings, say we have some theoretical instruction
+						replacement = 'r';
 					}
+					instruction = replacement; // replacement found
+					break;
 				}
 			}
 			rebuilt[i] = instruction;
