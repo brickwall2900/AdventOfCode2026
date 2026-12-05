@@ -62,17 +62,20 @@ public class Day5 {
 
 	// no i did not want to bring butt sex solution here
 	static int getSum(Button[] buttons) {
-		boolean[] seen = new boolean[10000];
-		short[] stack = new short[10000];
-		int sp = 0;
+		boolean[] seen = new boolean[100000];
+		boolean[] seen2 = new boolean[100000];
+		short[] stack = new short[100000];
+		int sp = 0, ss = 0;
 
 		for (int i = 0; i < buttons.length; i++) {
 			int value = buttons[i].push(0); // starting out value
-			stack[sp++] = (short) (value | (0 << 13));
+			IO.println(value);
+			stack[ss++] = (short) (value | (0 << 13));
 		}
+		IO.println("---------");
 
-		while (sp > 0) {
-			short raw = stack[--sp];
+		while (sp < ss) {
+			short raw = stack[sp++];
 			short value = (short) ((raw & (0b0001111111111111)));
 			short depth = (short) ((raw & (0b1110000000000000)) >> 13);
 
@@ -84,10 +87,12 @@ public class Day5 {
 			for (int i = 0; i < buttons.length; i++) {
 				int newValue = buttons[i].push(value);
 				if (seen[newValue]) continue;
-				if (depth + 1 > 3) continue;
-				stack[sp + buttons.length - i - 1] = (short) (newValue | ((depth+1) << 13));
+				if (seen2[newValue]) continue;
+				IO.println(value + " (" + buttons[i] + ") d=" + depth + " -> " + newValue);
+				if (depth+1 > 2) continue;
+				stack[ss++] = (short) (newValue | ((depth+1) << 13));
+				seen2[newValue] = true;
 			}
-			sp += buttons.length;
 		}
 
 		int sum = 0;
