@@ -3,8 +3,7 @@ import java.nio.file.*;
 
 public class Day2Part2 {
 	public static void main(String[] args) throws Throwable {
-		Path inputPath = Path.of("Day2.txt");
-		final char[] input = Files.readString(inputPath).toCharArray();
+		final char[] input = read().toCharArray();
 		final int[] _toOrdinate = new int[26];
 		_toOrdinate['r' - 'a'] = 0;
 		_toOrdinate['o' - 'a'] = 1;
@@ -44,13 +43,36 @@ public class Day2Part2 {
 
 			do {
 				nextWaypoint = _fromOrdinate[(++ inputPosition) % _fromOrdinate.length];
-			} while (nextWaypoint != outputTargetWaypoint);
+			} while (nextWaypoint != inputTargetWaypoint);
 		}
 		
 		IO.print("Farthest distance: ");
 		IO.println(farthestPosition);
 		IO.print("Input distance: ");
 		IO.println(inputPosition);
+	}
+
+	// IO Functions
+
+	public static List<String> readLines() {
+		final List<String> lines = new ArrayList<>();
+		String s;
+		while ((s = IO.readln()) != null) {
+			lines.add(s);
+		}
+		return lines;
+	}
+
+	public static String read() {
+		final StringBuilder sb = new StringBuilder();
+		String s = IO.readln();
+		while (s != null) {
+			sb.append(s);
+
+			s = IO.readln();
+			if (s != null) { sb.append('\n'); }
+		}
+		return sb.toString();
 	}
 }
 

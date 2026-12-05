@@ -3,19 +3,18 @@ import java.nio.file.*;
 
 public class Day1Improvised {
 	public static void main(String[] args) throws Throwable {
-		boolean reverseTemp = false;
+		boolean part2 = false;
 		if (args.length >= 1) {
 			String opt = args[0];
 			if (!opt.equalsIgnoreCase("reversed")) {
-				throw new IllegalArgumentException("java Day1Improvised.java [reversed | <none>]");
+				throw new IllegalArgumentException("java Day1Improvised.java [part2 | <none>]");
 			} else {
-				reverseTemp = true;
+				part2 = true;
 			}
 		}
-		final boolean reverse = reverseTemp;
+		final boolean reverse = part2;
 
-		Path input = Path.of("Day1.txt");
-		List<String> lines = Files.readAllLines(input);
+		List<String> lines = readLines();
 		HashMap<Integer, Integer> count = new HashMap<>();
 
 		// iterate through the id array once
@@ -49,6 +48,29 @@ public class Day1Improvised {
 			}
 		}
 
-		System.out.println(result);
+		IO.println(result);
+	}
+
+	// IO Functions
+
+	public static List<String> readLines() {
+		final List<String> lines = new ArrayList<>();
+		String s;
+		while ((s = IO.readln()) != null) {
+			lines.add(s);
+		}
+		return lines;
+	}
+
+	public static String read() {
+		final StringBuilder sb = new StringBuilder();
+		String s = IO.readln();
+		while (s != null) {
+			sb.append(s);
+
+			s = IO.readln();
+			if (s != null) { sb.append('\n'); }
+		}
+		return sb.toString();
 	}
 }
