@@ -15,10 +15,10 @@ public class Day5 {
 		Node[] rootNodes = Stream.of(buttons).filter(x -> x instanceof AppendButton || true).map(Node::new).toArray(Node[]::new);
 
 		for (Node node : rootNodes) {
-			for (Button b : buttons) {
-				Node n = node.sex(b);
-				for (Button b2 : buttons) {
-					n.sex(b2);
+			for (Button butt : buttons) {
+				Node n = node.sex(butt);
+				for (Button ass : buttons) {
+					n.sex(ass);
 				}
 			}
 		}
