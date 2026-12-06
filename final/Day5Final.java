@@ -2,7 +2,7 @@ import java.util.*;
 import java.util.stream.*;
 import java.nio.file.*;
 
-public class Day5 {
+public class Day5Final {
 	public static void main(String[] args) throws Throwable {
 		boolean part2 = false;
 		if (args.length >= 1) {

@@ -1,7 +1,7 @@
 import java.util.*;
 import java.nio.file.*;
 
-public class Day2Part2 {
+public class Day2Final {
 	public static void main(String[] args) throws Throwable {
 		final char[] input = read().toCharArray();
 		final int[] _toOrdinate = new int[26];

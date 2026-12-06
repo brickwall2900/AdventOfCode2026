@@ -1,7 +1,7 @@
 import java.util.*;
 import java.nio.file.*;
 
-public class Day1Improvised {
+public class Day1Final {
 	public static void main(String[] args) throws Throwable {
 		boolean part2 = false;
 		if (args.length >= 1) {
