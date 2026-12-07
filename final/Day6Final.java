@@ -101,6 +101,7 @@ public class Day6Final {
 	 						 Map<Integer, Set<Integer>> connections,
 	 						 Map<Integer, List<Integer>> shits,
 	 						 Map<Integer, Integer> patterns) {
+		long ns = System.nanoTime();
 		int sideLengthSq = sideLength * sideLength;
 		int[] lights = new int[sideLengthSq];
 		Arrays.fill(lights, -1);
@@ -118,8 +119,8 @@ public class Day6Final {
 		// top, left, bottom, right;
 		final int[] xDirections = new int[4], yDirections = new int[4];
 		final boolean[] directionsAllowed = new boolean[4];
-		final Set<Integer> ignored = new HashSet<>();
-		ignored.add(currentLight);
+		final boolean[] ignored = new boolean[10000];
+		ignored[currentLight] = true;
 
 		// do the fucking algorithm
 		for (int i = 0, c = lights.length; i < c; i++) {
@@ -128,8 +129,8 @@ public class Day6Final {
 			int thatLight = lights[i];
 			Set<Integer> connectedLights = connections.get(thatLight);
 			if (connectedLights == null) {
-				thatLight = ignored.iterator().next(); // some dumb edge case
-				connectedLights = connections.get(thatLight);
+				//thatLight = ignored.iterator().next(); // some dumb edge case
+				//connectedLights = connections.get(thatLight);
 			}
 			
 			xDirections[0] = xDirections[2] = x;
@@ -141,7 +142,7 @@ public class Day6Final {
 
 			for (Integer iConnectedLight : connectedLights) {
 				int connectedLight = iConnectedLight;
-				if (ignored.contains(connectedLight)) continue;
+				if (ignored[connectedLight]) continue;
 
 				int pattern = patterns.get(connectedLight);
 				boolean good = false;
@@ -163,10 +164,11 @@ public class Day6Final {
 					break;
 				}
 				if (!good) throw new AssertionError();
-				ignored.add(connectedLight);
+				ignored[connectedLight] = true;
 			}
 		}
 		IO.println("%dx%d Square Built of orientation %d".formatted(sideLength, sideLength, orientation));
+		IO.println("Took " + ((System.nanoTime() - ns) / 1e9));
 		return lights;
 	}
 
