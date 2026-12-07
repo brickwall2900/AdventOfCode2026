@@ -37,21 +37,73 @@ public class Day7 {
 			pos = 0;
 			len = line.length();
 
-			readIdentifier();
+			String varName = readIdentifier();
 			readLiteral("is");
+			skipWhitespace();
+			char p = peek();
+			if (p == 'a') { // at
+				readLiteral("at");
+				int x = readInt32();
+				readLiteral(",");
+				int y = readInt32();
+
+				Object identifier = identifierToObject.computeIfAbsent(varName, _ -> new Object());
+				object2Location.put(identifier, new AbsoluteLocation(new Vector2i(x, y)));
+			} else if (p == 'b') { // between
+				String this = readIdentifier();
+				readLiteral("and");
+				String that = readIdentifier();
+
+				Object identifier = identifierToObject.computeIfAbsent(varName, _ -> new Object());
+				Object thisIdentifier = identifierToObject.computeIfAbsent(this, _ -> new Object());
+				Object thatIdentifier = identifierToObject.computeIfAbsent(that, _ -> new Object());
+				object2Location.put(identifier, new MidpointLocation(thisIdentifier, thatIdentifier));
+			} else {
+				int x = readInt32();
+				readLiteral(",");
+				int y = readInt32();
+				readLiteral("from");
+				String that = readIdentifier();
+
+				Object identifier = identifierToObject.computeIfAbsent(varName, _ -> new Object());
+				object2Location.put(identifier, new RelativeLocation(new Vector2i(x, y), that));
+			}
+		}
+
+		int readInt32() {
+			skipWhitespace();
+			int number = 0;
+			boolean negation = false;
+			char signOrDigit = peek();
+			negation = signOrDigit == '-';
+			if (negation || signOrDigit == '+') read();
+			while (true) {
+				char ch = read();
+				if (Character.isDigit(ch)) {
+					number = (number * 10) + Integer.parseInt(String.valueOf(ch));
+				} else {
+					break;
+				}
+			}
+
+			return number * (negation ? -1 : 1);
 		}
 
 		String readIdentifier() {
 			skipWhitespace();
 
 			StringBuilder sb = new StringBuilder();
-			
-			for (int i = 0, c = literal.length(); i < c; i++) {
+
+			while (true) {
 				char ch = read();
-				if (literal.charAt(i) != ch) {
-					throw new AssertionError(line);
+				if (Character.isLetter(ch)) {
+					sb.append(ch);
+				} else {
+					break;
 				}
 			}
+
+			return sb.toString();
 		}
 
 		void readLiteral(String literal) {
@@ -66,6 +118,10 @@ public class Day7 {
 
 		char read() {
 			return line.charAt(pos++);
+		}
+
+		char peek() {
+			return line.charAt(pos + 1);
 		}
 
 		void skipWhitespace() {
